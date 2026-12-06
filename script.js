@@ -1,0 +1,59 @@
+const products = [
+  {name:"Littmann Classic II Stethoscope", price:13999, type:"EQUIPMENT", cat:"equipment", icon:"🩺"},
+  {name:"Littmann Classic III Stethoscope", price:26499, type:"EQUIPMENT", cat:"equipment", icon:"🩺"},
+  {name:"Metal Pen Torch", price:3499, type:"EQUIPMENT", cat:"equipment", icon:"🔦"},
+  {name:"Plastic Pen Torch", price:2999, type:"EQUIPMENT", cat:"equipment", icon:"🔦"},
+  {name:"Plastic Patellar Hammer", price:2999, type:"EQUIPMENT", cat:"equipment", icon:"⚒️"},
+  {name:"Metal Reflex Hammer", price:4499, type:"EQUIPMENT", cat:"equipment", icon:"⚒️"},
+  {name:"Digital Thermometer", price:1999, type:"EQUIPMENT", cat:"equipment", icon:"🌡️"},
+  {name:"MedWave Classic Scrubs", price:11999, type:"CLINICAL WEAR", cat:"wear", icon:"🩺"},
+  {name:"MedWave Elite Scrubs", price:16999, type:"CLINICAL WEAR", cat:"wear", icon:"✦"},
+  {name:"MedWave Ward Coat", price:9999, type:"CLINICAL WEAR", cat:"wear", icon:"🥼"}
+];
+
+const grid = document.getElementById("productGrid");
+const money = n => "₦" + n.toLocaleString("en-NG");
+
+function order(product){
+  const text = `Hello MedWave, I'd like to order the ${product.name} (${money(product.price)}). Please let me know availability and next steps.`;
+  const url = "https://wa.me/?text=" + encodeURIComponent(text);
+  window.open(url, "_blank");
+}
+
+function render(filter="all"){
+  grid.innerHTML = products
+    .filter(p => filter === "all" || p.cat === filter)
+    .map(p => `
+      <article class="product">
+        <div class="product-img"><div class="product-icon">${p.icon}</div></div>
+        <div class="product-body">
+          <div class="product-type">${p.type}</div>
+          <h3>${p.name}</h3>
+          <div class="price">${money(p.price)}</div>
+          <button class="order-btn" data-name="${p.name}">Order on WhatsApp →</button>
+        </div>
+      </article>`).join("");
+  document.querySelectorAll(".order-btn").forEach(btn => {
+    btn.addEventListener("click", () => order(products.find(p => p.name === btn.dataset.name)));
+  });
+}
+
+document.querySelectorAll(".filter").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".filter").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    render(btn.dataset.filter);
+  });
+});
+
+document.querySelector(".menu").addEventListener("click", () => {
+  document.querySelector("nav").style.display =
+    document.querySelector("nav").style.display === "flex" ? "none" : "flex";
+  document.querySelector("nav").style.cssText += ";position:absolute;top:72px;left:0;right:0;background:#fff;padding:22px 5%;flex-direction:column;gap:18px;border-bottom:1px solid #dce8ee;";
+});
+
+document.getElementById("whatsappLink").addEventListener("click", e => {
+  e.currentTarget.href = "https://wa.me/?text=" + encodeURIComponent("Hello MedWave, I'd like to make an enquiry.");
+});
+
+render();

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MedWave — Your Clinical Plug. Scrubs, medical equipment and clinical essentials for medical students and young healthcare professionals.">
+  <title>MedWave — Your Clinical Plug</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="announcement">MEDICAL ESSENTIALS, WITHOUT THE HASSLE <span>•</span> ORDER-BASED &amp; STUDENT-FRIENDLY</div>
+
+  <header class="nav">
+    <a class="brand" href="#top" aria-label="MedWave home">
+      <span class="brand-mark"><span class="pulse"></span></span>
+      <span>Med<span>Wave</span></span>
+    </a>
+    <nav>
+      <a href="#shop">Shop</a>
+      <a href="#categories">Categories</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="nav-cta" href="#shop">Shop now <span>↗</span></a>
+    <button class="menu" aria-label="Open menu">☰</button>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="dot"></span> BUILT FOR CLINICAL LIFE</div>
+        <h1>Your clinical life.<br><em>On a better wave.</em></h1>
+        <p>Scrubs, medical equipment and everyday clinical essentials — curated for medical students and young healthcare professionals.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#shop">Shop the collection <span>→</span></a>
+          <a class="btn ghost" href="#about">Why MedWave?</a>
+        </div>
+        <div class="hero-note"><span>✓</span> Order-based. No unnecessary stock. <span>✓</span> Student-focused.</div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orb orb-one"></div>
+        <div class="orb orb-two"></div>
+        <div class="ecg-card">
+          <div class="ecg-label">MEDWAVE / CLINICAL</div>
+          <svg viewBox="0 0 700 220" preserveAspectRatio="none">
+            <path d="M0 120 H120 C145 120 150 120 165 119 L190 119 L214 119 L232 70 L250 165 L268 120 H315 C330 120 340 112 350 100 L365 55 L380 120 H435 C470 120 475 120 490 120 L515 120 L535 105 L552 120 H700" />
+          </svg>
+          <div class="ecg-bottom"><span>STAY READY</span><strong>01:24</strong></div>
+        </div>
+        <div class="floating-tag tag-top">SCRUBS</div>
+        <div class="floating-tag tag-bottom">EQUIPMENT</div>
+      </div>
+    </section>
+
+    <section class="ticker">
+      <span>SCRUBS</span><i>✦</i><span>STETHOSCOPES</span><i>✦</i><span>CLINICAL ESSENTIALS</span><i>✦</i><span>STUDY ESSENTIALS</span><i>✦</i><span>SCRUBS</span>
+    </section>
+
+    <section class="section" id="categories">
+      <div class="section-head">
+        <div><div class="eyebrow">SHOP BY CATEGORY</div><h2>Everything you need<br>for clinical life.</h2></div>
+        <p>Simple essentials. Clean design. No unnecessary extras.</p>
+      </div>
+      <div class="category-grid">
+        <a class="category-card blue" href="#equipment"><span class="category-number">01</span><div><small>CLINICAL</small><h3>Medical Equipment</h3><span>Explore equipment →</span></div></a>
+        <a class="category-card dark" href="#wear"><span class="category-number">02</span><div><small>WEAR</small><h3>Scrubs &amp; Clinical Wear</h3><span>Find your fit →</span></div></a>
+        <a class="category-card pale" href="#study"><span class="category-number">03</span><div><small>ACADEMIC</small><h3>Study Essentials</h3><span>Coming soon →</span></div></a>
+      </div>
+    </section>
+
+    <section class="section shop-section" id="shop">
+      <div class="section-head compact">
+        <div><div class="eyebrow">THE COLLECTION</div><h2>Clinical essentials, curated.</h2></div>
+        <div class="filters"><button class="filter active" data-filter="all">All</button><button class="filter" data-filter="equipment">Equipment</button><button class="filter" data-filter="wear">Wear</button></div>
+      </div>
+      <div class="products" id="productGrid"></div>
+    </section>
+
+    <section class="feature-band" id="about">
+      <div class="feature-wave"></div>
+      <div class="feature-content">
+        <div class="eyebrow light">WHY MEDWAVE</div>
+        <h2>Medical supplies,<br><span>without the boring.</span></h2>
+        <p>MedWave is built around the real student experience — the ward, the lecture hall, the call room and everything in between.</p>
+        <div class="feature-points">
+          <div><strong>01</strong><span>Student-first pricing &amp; selection</span></div>
+          <div><strong>02</strong><span>Order-based sourcing</span></div>
+          <div><strong>03</strong><span>Clean, modern clinical wear</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section order-strip">
+      <div>
+        <div class="eyebrow">READY WHEN YOU ARE</div>
+        <h2>Need something clinical?</h2>
+        <p>Send us what you need and we’ll sort it out.</p>
+      </div>
+      <a class="btn dark-btn" href="#contact">Talk to MedWave <span>→</span></a>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="contact-card">
+        <div>
+          <div class="eyebrow">CONTACT</div>
+          <h2>Let’s get you<br>clinically ready.</h2>
+          <p>For orders, availability, sizes or special requests, reach out directly.</p>
+        </div>
+        <div class="contact-actions">
+          <a class="contact-link" id="whatsappLink" href="#" target="_blank" rel="noopener"><span>WhatsApp</span><b>↗</b></a>
+          <a class="contact-link" href="mailto:shopmedwave@gmail.com"><span>Email</span><b>↗</b></a>
+          <span class="contact-note">shopmedwave.com</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-brand"><span class="brand-mark small"><span class="pulse"></span></span><strong>MedWave</strong></div>
+    <span>Your Clinical Plug.</span>
+    <span>© 2026 MedWave. All rights reserved.</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
