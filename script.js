@@ -1,5 +1,5 @@
 const products = [
-  {name:"Littmann Classic II Stethoscope", price:13999, type:"EQUIPMENT", cat:"equipment", icon:"🩺"},
+  {name:"Littmann Classic II Stethoscope", price:13999, type:"EQUIPMENT", cat:"equipment", icon:"🩺", image:"assets/littmann-classic-ii.jpeg"},
   {name:"Littmann Classic III Stethoscope", price:26499, type:"EQUIPMENT", cat:"equipment", icon:"🩺", image:"assets/littmann-classic-iii.jpeg"},
   {name:"Metal Pen Torch", price:3499, type:"EQUIPMENT", cat:"equipment", icon:"🔦"},
   {name:"Plastic Pen Torch", price:2999, type:"EQUIPMENT", cat:"equipment", icon:"🔦"},
