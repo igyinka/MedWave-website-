@@ -1,6 +1,6 @@
 const products = [
   {name:"Littmann Classic II Stethoscope", price:13999, type:"EQUIPMENT", cat:"equipment", icon:"🩺"},
-  {name:"Littmann Classic III Stethoscope", price:26499, type:"EQUIPMENT", cat:"equipment", icon:"🩺"},
+  {name:"Littmann Classic III Stethoscope", price:26499, type:"EQUIPMENT", cat:"equipment", image:"assets/littmann-classic-iii.jpg"},
   {name:"Metal Pen Torch", price:3499, type:"EQUIPMENT", cat:"equipment", icon:"🔦"},
   {name:"Plastic Pen Torch", price:2999, type:"EQUIPMENT", cat:"equipment", icon:"🔦"},
   {name:"Plastic Patellar Hammer", price:2999, type:"EQUIPMENT", cat:"equipment", icon:"⚒️"},
@@ -25,7 +25,7 @@ function render(filter="all"){
     .filter(p => filter === "all" || p.cat === filter)
     .map(p => `
       <article class="product">
-        <div class="product-img"><div class="product-icon">${p.icon}</div></div>
+        <div class="product-img">${p.image ? `<img src="${p.image}" alt="${p.name}">` : `<div class="product-icon">${p.icon}</div>`}</div>
         <div class="product-body">
           <div class="product-type">${p.type}</div>
           <h3>${p.name}</h3>
