@@ -46,14 +46,28 @@ document.querySelectorAll(".filter").forEach(btn => {
   });
 });
 
-document.querySelector(".menu").addEventListener("click", () => {
-  document.querySelector("nav").style.display =
-    document.querySelector("nav").style.display === "flex" ? "none" : "flex";
-  document.querySelector("nav").style.cssText += ";position:absolute;top:72px;left:0;right:0;background:#fff;padding:22px 5%;flex-direction:column;gap:18px;border-bottom:1px solid #dce8ee;";
-});
+const menu = document.querySelector(".menu");
 
-document.getElementById("whatsappLink").addEventListener("click", e => {
-  e.currentTarget.href = "https://wa.me/2347076396341?text=" + encodeURIComponent("Hello MedWave, I'd like to make an enquiry.");
-});
+if (menu) {
+  menu.addEventListener("click", () => {
+    const nav = document.querySelector("nav");
+
+    nav.style.display =
+      nav.style.display === "flex" ? "none" : "flex";
+
+    nav.style.cssText +=
+      ";position:absolute;top:72px;left:0;right:0;background:#fff;padding:22px 5%;flex-direction:column;gap:18px;border-bottom:1px solid #dce8ee;";
+  });
+}
+
+const whatsappLink = document.getElementById("whatsappLink");
+
+if (whatsappLink) {
+  whatsappLink.addEventListener("click", e => {
+    e.currentTarget.href =
+      "https://wa.me/2347076396341?text=" +
+      encodeURIComponent("Hello MedWave, I'd like to make an enquiry.");
+  });
+}
 
 render();
