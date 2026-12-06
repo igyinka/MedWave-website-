@@ -83,7 +83,7 @@ footer{background:#061d2d;color:#9fb6c2;padding:28px 6%;display:flex;align-items
 }
 
 .featured-section .section-head{
-  align-items:end;
+  align-items:flex-start;
 }
 
 .featured-section .text-link{
