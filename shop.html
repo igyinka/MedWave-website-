@@ -3,59 +3,199 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Shop MedWave clinical equipment, scrubs, clinical wear and essentials.">
   <title>Shop — MedWave</title>
   <link rel="stylesheet" href="styles.css">
+  <style>
+    /* =========================
+       SHOP PAGE
+    ========================= */
+    .shop-hero h1{
+      font-size:clamp(42px,6vw,72px);
+      line-height:1.02;
+      letter-spacing:-2px;
+      margin:12px 0 20px;
+    }
+    .shop-hero p:not(.eyebrow){
+      max-width:620px;
+      font-size:18px;
+      line-height:1.7;
+    }
+    .shop-section{
+      padding-top:55px;
+      padding-bottom:80px;
+    }
+    .shop-intro{
+      max-width:1200px;
+      margin:0 auto 30px;
+      padding:0 5%;
+      display:flex;
+      justify-content:space-between;
+      align-items:end;
+      gap:30px;
+    }
+    .shop-intro h2{
+      margin:8px 0 0;
+      font-size:32px;
+      color:var(--navy);
+    }
+    .shop-intro p{
+      margin:0;
+      color:var(--muted);
+      max-width:450px;
+      line-height:1.6;
+    }
+    .filters{
+      max-width:1200px;
+      margin:0 auto 30px;
+      padding:0 5%;
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+    .filter{
+      transition:.2s;
+    }
+    .filter:hover{
+      transform:translateY(-2px);
+    }
+    /* EMPTY / EXTRA PRODUCT CTA */
+    .shop-request{
+      max-width:1200px;
+      margin:0 auto;
+      padding:0 5% 90px;
+    }
+    .request-box{
+      background:linear-gradient(145deg,#edf9fd,#d8f1fa);
+      border:1px solid #c8e7f2;
+      border-radius:28px;
+      padding:50px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:30px;
+    }
+    .request-box h2{
+      font-size:clamp(30px,4vw,48px);
+      line-height:1.08;
+      letter-spacing:-1.5px;
+      margin:10px 0 15px;
+      color:var(--navy);
+    }
+    .request-box p:not(.eyebrow){
+      color:var(--muted);
+      max-width:600px;
+      line-height:1.7;
+      margin:0;
+    }
+    .request-box .btn{
+      flex-shrink:0;
+      white-space:nowrap;
+    }
+    /* MOBILE */
+    @media(max-width:700px){
+      .shop-hero h1{
+        letter-spacing:-1.5px;
+      }
+      .shop-intro{
+        display:block;
+      }
+      .shop-intro h2{
+        margin-bottom:10px;
+      }
+      .request-box{
+        display:block;
+        padding:32px 26px;
+      }
+      .request-box .btn{
+        margin-top:25px;
+      }
+    }
+  </style>
 </head>
-
 <body>
-
 <header class="header">
   <div class="nav-wrap">
-    <a href="index.html" class="logo">Med<span>Wave</span></a>
-
+    <a href="index.html" class="logo">
+      Med<span>Wave</span>
+    </a>
     <nav>
       <a href="index.html">Home</a>
       <a href="shop.html" class="active">Shop</a>
       <a href="about.html">About</a>
       <a href="contact.html">Contact</a>
     </nav>
-
     <button class="menu">☰</button>
   </div>
 </header>
-
 <main>
-
-  <section class="page-hero">
+  <!-- SHOP HERO -->
+  <section class="page-hero shop-hero">
     <div>
       <p class="eyebrow">MEDWAVE STORE</p>
-      <h1>Clinical essentials,<br>all in one place.</h1>
-      <p>Explore our collection of clinical equipment, wear and study essentials.</p>
+      <h1>
+        Clinical essentials,<br>
+        all in one place.
+      </h1>
+      <p>
+        Explore our collection of clinical equipment, wear and study essentials.
+      </p>
     </div>
   </section>
-
+  <!-- PRODUCTS -->
   <section class="shop-section">
-    <div class="filters">
-      <button class="filter active" data-filter="all">All</button>
-      <button class="filter" data-filter="equipment">Equipment</button>
-      <button class="filter" data-filter="wear">Clinical Wear</button>
+    <div class="shop-intro">
+      <div>
+        <p class="eyebrow">THE COLLECTION</p>
+        <h2>Shop MedWave.</h2>
+      </div>
+      <p>
+        Browse the collection and find the essentials you need for your
+        clinical journey.
+      </p>
     </div>
-
+    <div class="filters">
+      <button class="filter active" data-filter="all">
+        All
+      </button>
+      <button class="filter" data-filter="equipment">
+        Equipment
+      </button>
+      <button class="filter" data-filter="wear">
+        Clinical Wear
+      </button>
+    </div>
     <div class="products" id="productGrid"></div>
   </section>
-
+  <!-- REQUEST PRODUCT -->
+  <section class="shop-request">
+    <div class="request-box">
+      <div>
+        <p class="eyebrow">CAN'T FIND WHAT YOU NEED?</p>
+        <h2>
+          Looking for something<br>
+          that's not listed?
+        </h2>
+        <p>
+          Send us a message and let us know what you're looking for.
+        </p>
+      </div>
+      <a
+        class="btn dark-btn"
+        href="https://wa.me/2347076396341?text=Hello%20MedWave%2C%20I'm%20looking%20for%20a%20product%20that%20isn't%20listed%20on%20the%20website."
+        target="_blank">
+        Ask MedWave <span>→</span>
+      </a>
+    </div>
+  </section>
 </main>
-
 <footer>
   <div>
     <strong>MedWave</strong>
     <p>Your Clinical Plug.</p>
   </div>
-
   <p>© 2026 MedWave. All rights reserved.</p>
 </footer>
-
 <script src="script.js"></script>
-
 </body>
 </html>
