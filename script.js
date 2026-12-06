@@ -6,7 +6,7 @@ const products = [
   {name:"Plastic Patellar Hammer", price:2999, type:"EQUIPMENT", cat:"equipment", icon:"⚒️"},
   {name:"Metal Reflex Hammer", price:4499, type:"EQUIPMENT", cat:"equipment", icon:"⚒️"},
   {name:"Digital Thermometer", price:1999, type:"EQUIPMENT", cat:"equipment", icon:"🌡️"},
-  {name:"MedWave Classic Scrubs", price:11999, type:"CLINICAL WEAR", cat:"wear", icon:"🩺"},
+  {name:"MedWave Classic Scrubs", price:11999, type:"CLINICAL WEAR", cat:"wear", icon:"🩺", image:"assets/medwave-classic-scrubs.jpeg"},
   {name:"MedWave Elite Scrubs", price:16999, type:"CLINICAL WEAR", cat:"wear", icon:"✦"},
   {name:"MedWave Ward Coat", price:9999, type:"CLINICAL WEAR", cat:"wear", icon:"🥼"}
 ];
