@@ -52,7 +52,12 @@ function render(filter="all"){
 
   if (featuredGrid) {
     featuredGrid.innerHTML = products
-      .slice(0, 4)
+      .filter(p => [
+  "Littmann Classic II Stethoscope",
+  "Littmann Classic III Stethoscope",
+  "MedWave Classic Scrubs",
+  "MedWave Ward Coat"
+].includes(p.name))
       .map(p => `
         <article class="product">
           <div class="product-img">
