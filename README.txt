@@ -1,6 +1,6 @@
 # MedWave — shopmedwave.com
 
-A responsive, mobile-first storefront for MedWave — "Your Clinical Plug."
+A responsive, mobile-first storefront for MedWave — "Your Clinical Plug.🚀"
 
 ## Included
 - `index.html` — storefront
