@@ -5,82 +5,316 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Contact — MedWave</title>
   <link rel="stylesheet" href="styles.css">
+  <style>
+    .contact-hero h1{
+      font-size:clamp(42px,6vw,72px);
+      line-height:1.02;
+      letter-spacing:-2px;
+      margin:12px 0 20px;
+    }
+    .contact-hero p:not(.eyebrow){
+      max-width:600px;
+      font-size:18px;
+      line-height:1.7;
+    }
+    .contact-cards{
+      max-width:1200px;
+      margin:auto;
+      padding:65px 5%;
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:18px;
+    }
+    .contact-card{
+      padding:35px;
+      min-height:300px;
+      border-radius:24px;
+      border:1px solid var(--line);
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+    }
+    .contact-card.blue{
+      background:linear-gradient(145deg,#edf9fd,#d8f1fa);
+    }
+    .contact-card.dark{
+      background:var(--navy);
+      color:#fff;
+      border-color:var(--navy);
+    }
+    .contact-tag{
+      font-size:12px;
+      font-weight:800;
+      letter-spacing:1.5px;
+    }
+    .contact-card h2{
+      font-size:34px;
+      line-height:1.1;
+      margin:35px 0 12px;
+    }
+    .contact-card p{
+      line-height:1.6;
+      opacity:.72;
+      max-width:430px;
+    }
+    .contact-link{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      background:#fff;
+      color:var(--navy);
+      padding:15px 18px;
+      border-radius:14px;
+      text-decoration:none;
+      font-weight:800;
+      margin-top:25px;
+    }
+    .contact-section{
+      max-width:1200px;
+      margin:auto;
+      padding:35px 5% 75px;
+    }
+    .contact-box{
+      background:#f8fbfd;
+      border:1px solid var(--line);
+      border-radius:24px;
+      padding:50px;
+    }
+    .contact-box h2{
+      font-size:clamp(34px,4vw,52px);
+      line-height:1.08;
+      letter-spacing:-1.5px;
+      margin:10px 0 18px;
+    }
+    .contact-box p:not(.eyebrow){
+      max-width:620px;
+      color:var(--muted);
+      line-height:1.7;
+      margin-bottom:25px;
+    }
+    .steps{
+      max-width:1200px;
+      margin:auto;
+      padding:0 5% 90px;
+    }
+    .steps-heading{
+      margin-bottom:35px;
+    }
+    .steps-heading h2{
+      font-size:clamp(34px,4vw,52px);
+      line-height:1.08;
+      letter-spacing:-1.5px;
+      margin:10px 0 0;
+    }
+    .step-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      border-top:1px solid var(--line);
+    }
+    .step{
+      padding:28px 25px 10px 0;
+      border-right:1px solid var(--line);
+    }
+    .step:not(:first-child){
+      padding-left:25px;
+    }
+    .step:last-child{
+      border-right:none;
+    }
+    .step-number{
+      font-size:13px;
+      font-weight:800;
+      color:var(--sky-deep);
+      letter-spacing:1px;
+    }
+    .step h3{
+      margin:20px 0 8px;
+      font-size:23px;
+    }
+    .step p{
+      color:var(--muted);
+      line-height:1.6;
+      max-width:280px;
+    }
+    .contact-final{
+      margin:0 5% 75px;
+      padding:65px 7%;
+      border-radius:28px;
+      background:linear-gradient(145deg,#8fd3f4,#55b8e7);
+    }
+    .contact-final h2{
+      font-size:clamp(40px,5vw,64px);
+      line-height:1;
+      letter-spacing:-2px;
+      margin:10px 0;
+      color:var(--navy);
+    }
+    .contact-final p:not(.eyebrow){
+      color:var(--navy);
+      opacity:.75;
+      margin-bottom:25px;
+    }
+    @media(max-width:700px){
+      .contact-cards{
+        grid-template-columns:1fr;
+        padding-top:45px;
+      }
+      .contact-card{
+        min-height:270px;
+        padding:28px;
+      }
+      .contact-box{
+        padding:32px 26px;
+      }
+      .step-grid{
+        grid-template-columns:1fr;
+      }
+      .step,
+      .step:not(:first-child){
+        padding:25px 0;
+        border-right:none;
+        border-bottom:1px solid var(--line);
+      }
+      .step:last-child{
+        border-bottom:none;
+      }
+      .contact-final{
+        margin-bottom:55px;
+        padding:50px 28px;
+      }
+    }
+  </style>
 </head>
-
 <body>
-
 <header class="header">
   <div class="nav-wrap">
     <a href="index.html" class="logo">Med<span>Wave</span></a>
-
     <nav>
       <a href="index.html">Home</a>
       <a href="shop.html">Shop</a>
       <a href="about.html">About</a>
       <a href="contact.html" class="active">Contact</a>
     </nav>
-
     <button class="menu">☰</button>
   </div>
 </header>
-
 <main>
-
-  <section class="page-hero">
+  <section class="page-hero contact-hero">
     <div>
       <p class="eyebrow">GET IN TOUCH</p>
-      <h1>Let's talk.</h1>
+      <h1>
+        Need something?<br>
+        We're here.
+      </h1>
       <p>
         Have a question, want to place an order, or can't find what you're
-        looking for? Reach out to us.
+        looking for? Reach out to MedWave.
       </p>
     </div>
   </section>
-
-  <section class="shop-section">
-
-    <div style="max-width:800px;margin:auto;">
-
-      <h2>Contact MedWave</h2>
-
-      <p>
-        For orders and enquiries, you can reach us directly through WhatsApp
-        or email.
-      </p>
-
-      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:25px;">
-
-        <a
-          class="btn primary"
-          href="https://wa.me/2347076396341?text=Hello%20MedWave%2C%20I'd%20like%20to%20make%20an%20enquiry."
-          target="_blank">
-          WhatsApp us →
-        </a>
-
-        <a
-          class="btn"
-          href="mailto:shopmedwave@gmail.com">
-          Email us →
-        </a>
-
+  <section class="contact-cards">
+    <div class="contact-card blue">
+      <div>
+        <span class="contact-tag">WHATSAPP</span>
+        <h2>Chat with MedWave.</h2>
+        <p>
+          The quickest way to place an order or ask us anything.
+        </p>
       </div>
-
+      <a
+        class="contact-link"
+        href="https://wa.me/2347076396341?text=Hello%20MedWave%2C%20I'd%20like%20to%20make%20an%20enquiry."
+        target="_blank">
+        Chat on WhatsApp <span>↗</span>
+      </a>
     </div>
-
+    <div class="contact-card dark">
+      <div>
+        <span class="contact-tag">EMAIL</span>
+        <h2>Send us an email.</h2>
+        <p>
+          For enquiries, orders, or anything you'd like to discuss.
+        </p>
+      </div>
+      <a
+        class="contact-link"
+        href="mailto:shopmedwave@gmail.com">
+        Send an email <span>↗</span>
+      </a>
+    </div>
   </section>
-
+  <section class="contact-section">
+    <div class="contact-box">
+      <p class="eyebrow">CAN'T FIND IT?</p>
+      <h2>
+        Looking for something<br>
+        we don't have listed?
+      </h2>
+      <p>
+        Tell us what you're looking for. If it's something we can help with,
+        we'll point you in the right direction.
+      </p>
+      <a
+        class="btn dark-btn"
+        href="https://wa.me/2347076396341?text=Hello%20MedWave%2C%20I'm%20looking%20for%20a%20product%20that%20isn't%20listed%20on%20the%20website."
+        target="_blank">
+        Ask MedWave <span>→</span>
+      </a>
+    </div>
+  </section>
+  <section class="steps">
+    <div class="steps-heading">
+      <p class="eyebrow">HOW TO ORDER</p>
+      <h2>
+        Simple. Just the way<br>
+        it should be.
+      </h2>
+    </div>
+    <div class="step-grid">
+      <div class="step">
+        <span class="step-number">01</span>
+        <h3>Find it</h3>
+        <p>
+          Browse the MedWave collection and find what you need.
+        </p>
+      </div>
+      <div class="step">
+        <span class="step-number">02</span>
+        <h3>Message us</h3>
+        <p>
+          Reach out through WhatsApp or email to place your order.
+        </p>
+      </div>
+      <div class="step">
+        <span class="step-number">03</span>
+        <h3>Confirm</h3>
+        <p>
+          We'll respond and guide you through the next steps.
+        </p>
+      </div>
+    </div>
+  </section>
+  <section class="contact-final">
+    <p class="eyebrow">MEDWAVE</p>
+    <h2>Your Clinical Plug.</h2>
+    <p>
+      Clinical essentials, just a message away.
+    </p>
+    <a
+      class="btn primary"
+      href="https://wa.me/2347076396341?text=Hello%20MedWave%2C%20I'd%20like%20to%20make%20an%20enquiry."
+      target="_blank">
+      Talk to MedWave <span>→</span>
+    </a>
+  </section>
 </main>
-
 <footer>
   <div>
     <strong>MedWave</strong>
     <p>Your Clinical Plug.</p>
   </div>
-
   <p>© 2026 MedWave. All rights reserved.</p>
 </footer>
-
 <script src="script.js"></script>
-
 </body>
 </html>
