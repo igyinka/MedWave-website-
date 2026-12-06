@@ -16,7 +16,7 @@ const money = n => "₦" + n.toLocaleString("en-NG");
 
 function order(product){
   const text = `Hello MedWave, I'd like to order the ${product.name} (${money(product.price)}). Please let me know availability and next steps.`;
-  const url = "https://wa.me/?text=" + encodeURIComponent(text);
+  const url = "https://wa.me/2347076396341?text=" + encodeURIComponent(text);
   window.open(url, "_blank");
 }
 
@@ -53,7 +53,7 @@ document.querySelector(".menu").addEventListener("click", () => {
 });
 
 document.getElementById("whatsappLink").addEventListener("click", e => {
-  e.currentTarget.href = "https://wa.me/?text=" + encodeURIComponent("Hello MedWave, I'd like to make an enquiry.");
+  e.currentTarget.href = "https://wa.me/2347076396341?text=" + encodeURIComponent("Hello MedWave, I'd like to make an enquiry.");
 });
 
 render();
