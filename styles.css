@@ -77,3 +77,32 @@ footer{background:#061d2d;color:#9fb6c2;padding:28px 6%;display:flex;align-items
   color:#fff;
   border-color:var(--navy);
 }
+/* FEATURED COLLECTION */
+.featured-section{
+  padding-bottom:90px;
+}
+
+.featured-section .section-head{
+  align-items:end;
+}
+
+.featured-section .text-link{
+  color:var(--navy);
+  text-decoration:none;
+  font-weight:700;
+  white-space:nowrap;
+}
+
+.featured-section .text-link:hover{
+  text-decoration:underline;
+}
+
+@media(max-width:700px){
+  .featured-section .section-head{
+    align-items:flex-start;
+  }
+
+  .featured-section .text-link{
+    margin-top:10px;
+  }
+}
