@@ -2,822 +2,107 @@
   --sky:#8fd3f4;--sky-deep:#55b8e7;--navy:#08253a;--ink:#0d1b26;--muted:#6b7c88;
   --paper:#f8fbfd;--line:#dce8ee;--white:#fff;--radius:24px;
 }
-
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-
-body{
-  margin:0;
-  background:var(--paper);
-  color:var(--ink);
-  font-family:"DM Sans",sans-serif
-}
-
-a{text-decoration:none;color:inherit}
-
-.announcement{
-  height:34px;
-  background:var(--navy);
-  color:#dff4ff;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:12px;
-  font-size:10px;
-  font-weight:700;
-  letter-spacing:1.7px
-}
-
-.nav{
-  height:82px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:0 6%;
-  background:#fff;
-  border-bottom:1px solid var(--line);
-  position:sticky;
-  top:0;
-  z-index:20
-}
-
-.brand{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  font:800 23px "Manrope";
-  letter-spacing:-1px
-}
-
-.brand>span:last-child span{
-  color:var(--sky-deep)
-}
-
-.brand-mark{
-  width:34px;
-  height:34px;
-  border-radius:10px;
-  background:var(--navy);
-  display:grid;
-  place-items:center;
-  overflow:hidden;
-  position:relative
-}
-
-.brand-mark:before{
-  content:"";
-  position:absolute;
-  width:52px;
-  height:16px;
-  border-top:2px solid var(--sky);
-  transform:rotate(-8deg);
-  top:8px;
-  left:-5px
-}
-
-.brand-mark:after{
-  content:"";
-  position:absolute;
-  width:52px;
-  height:16px;
-  border-top:2px solid #fff;
-  transform:rotate(12deg);
-  top:15px;
-  left:-6px;
-  opacity:.85
-}
-
-nav{
-  display:flex;
-  gap:34px;
-  font-size:13px;
-  font-weight:600;
-  color:#536773
-}
-
-nav a:hover{
-  color:var(--sky-deep)
-}
-
-.nav-cta{
-  background:var(--navy);
-  color:#fff;
-  padding:12px 18px;
-  border-radius:999px;
-  font-size:12px;
-  font-weight:700
-}
-
-.nav-cta span{
-  margin-left:8px
-}
-
-.menu{
-  display:none;
-  border:0;
-  background:none;
-  font-size:22px
-}
-
-
-/* HERO */
-
-.hero{
-  min-height:620px;
-  padding:80px 6%;
-  display:grid;
-  grid-template-columns:1.05fr .95fr;
-  gap:60px;
-  align-items:center;
-  background:
-    radial-gradient(circle at 80% 30%,rgba(143,211,244,.35),transparent 30%),
-    linear-gradient(145deg,#f8fbfd,#edf9fd)
-}
-
-.hero-copy{
-  max-width:650px
-}
-
-.eyebrow{
-  color:var(--sky-deep);
-  font-size:11px;
-  font-weight:800;
-  letter-spacing:2px;
-  margin:0 0 14px
-}
-
-.hero h1{
-  font:800 clamp(44px,6vw,78px) "Manrope";
-  letter-spacing:-3px;
-  line-height:1;
-  margin:0 0 24px
-}
-
-.hero h1 span{
-  color:var(--sky-deep)
-}
-
-.hero p{
-  max-width:560px;
-  color:var(--muted);
-  font-size:16px;
-  line-height:1.7
-}
-
-.hero-actions{
-  display:flex;
-  gap:12px;
-  margin-top:28px
-}
-
-.btn{
-  padding:14px 20px;
-  border-radius:999px;
-  font-size:12px;
-  font-weight:800;
-  display:inline-flex;
-  align-items:center;
-  gap:8px
-}
-
-.btn-primary{
-  background:var(--navy);
-  color:#fff
-}
-
-.btn-secondary{
-  background:#fff;
-  border:1px solid var(--line)
-}
-
-
-/* HERO VISUAL */
-
-.hero-visual{
-  min-height:430px;
-  border-radius:40px;
-  background:linear-gradient(145deg,#dff5fc,#bfe8f6);
-  position:relative;
-  overflow:hidden;
-  display:grid;
-  place-items:center
-}
-
-.hero-visual:before{
-  content:"";
-  position:absolute;
-  width:520px;
-  height:520px;
-  border:1px solid rgba(8,37,58,.12);
-  border-radius:50%
-}
-
-.hero-visual:after{
-  content:"";
-  position:absolute;
-  width:380px;
-  height:380px;
-  border:1px solid rgba(8,37,58,.1);
-  border-radius:50%
-}
-
-.hero-card{
-  position:relative;
-  z-index:2;
-  width:320px;
-  padding:30px;
-  background:rgba(255,255,255,.88);
-  border-radius:28px;
-  box-shadow:0 25px 70px rgba(8,37,58,.12)
-}
-
-
-/* TICKER */
-
-.ticker{
-  background:var(--navy);
-  color:#fff;
-  overflow:hidden;
-  white-space:nowrap
-}
-
-.ticker-track{
-  display:flex;
-  width:max-content;
-  padding:15px 0;
-  animation:tickerMove 22s linear infinite
-}
-
-.ticker-item{
-  padding:0 30px;
-  font-size:11px;
-  font-weight:800;
-  letter-spacing:1.5px
-}
-
-.ticker-item span{
-  color:var(--sky);
-  margin-left:30px
-}
-
-@keyframes tickerMove{
-  from{transform:translateX(0)}
-  to{transform:translateX(-50%)}
-}
-
-
-/* SECTIONS */
-
-.section{
-  padding:90px 6%
-}
-
-.section-head{
-  display:flex;
-  align-items:end;
-  justify-content:space-between;
-  gap:30px;
-  margin-bottom:40px
-}
-
-.section-head h2{
-  font:800 clamp(32px,4vw,48px) "Manrope";
-  letter-spacing:-2px;
-  margin:0
-}
-
-.section-head p{
-  max-width:470px;
-  color:var(--muted);
-  margin:0
-}
-
-
-/* CATEGORY */
-
-.categories{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:18px
-}
-
-.category-card{
-  min-height:240px;
-  padding:30px;
-  border:1px solid var(--line);
-  border-radius:var(--radius);
-  background:#fff;
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
-  transition:.25s ease
-}
-
-.category-card:hover{
-  transform:translateY(-5px);
-  box-shadow:0 18px 45px rgba(8,37,58,.08)
-}
-
-.category-number{
-  font-size:11px;
-  color:var(--sky-deep);
-  font-weight:800;
-  letter-spacing:1.5px
-}
-
-.category-card h3{
-  font:800 25px "Manrope";
-  color:var(--navy);
-  margin:0
-}
-
-.category-card p{
-  font-size:13px;
-  color:var(--muted)
-}
-
-
-/* FEATURED */
-
-.featured{
-  background:#fff
-}
-
-.featured-grid{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:16px
-}
-
-.featured-card{
-  border:1px solid var(--line);
-  border-radius:20px;
-  overflow:hidden;
-  background:#fff
-}
-
-.featured-image{
-  height:260px;
-  background:linear-gradient(145deg,#edf9fd,#d8f1fa);
-  display:grid;
-  place-items:center;
-  overflow:hidden
-}
-
-.featured-image img{
-  width:100%;
-  height:100%;
-  object-fit:contain
-}
-
-.featured-info{
-  padding:18px
-}
-
-.featured-info h3{
-  font-size:15px;
-  margin:0 0 7px
-}
-
-.featured-info p{
-  margin:0;
-  font-size:13px
-}
-
-
-/* FEATURE BAND */
-
-.feature-band{
-  margin:0 6% 90px;
-  padding:60px;
-  border-radius:32px;
-  background:var(--navy);
-  color:#fff;
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:50px;
-  align-items:center
-}
-
-.feature-band h2{
-  font:800 clamp(32px,4vw,48px) "Manrope";
-  letter-spacing:-2px;
-  margin:0
-}
-
-.feature-band p{
-  color:#bcd0db
-}
-
-.feature-points{
-  display:grid;
-  gap:16px
-}
-
-.feature-point{
-  display:flex;
-  gap:14px
-}
-
-.feature-point-icon{
-  width:34px;
-  height:34px;
-  border-radius:50%;
-  background:rgba(143,211,244,.15);
-  color:var(--sky);
-  display:grid;
-  place-items:center;
-  flex-shrink:0
-}
-
-
-/* ORDER STRIP */
-
-.order-strip{
-  margin:0 6% 90px;
-  padding:35px 40px;
-  border:1px solid var(--line);
-  border-radius:26px;
-  background:#fff;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:30px
-}
-
-
-/* CONTACT */
-
-.contact-card{
-  padding:80px 6%;
-  background:linear-gradient(145deg,#eaf8fd,#f8fbfd)
-}
-
-.contact-inner{
-  max-width:1000px;
-  margin:auto;
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:25px
-}
-
-.contact-box{
-  padding:35px;
-  background:#fff;
-  border:1px solid var(--line);
-  border-radius:var(--radius)
-}
-
-
-/* PAGE HERO */
-
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",sans-serif}
+a{text-decoration:none;color:inherit}.announcement{height:34px;background:var(--navy);color:#dff4ff;display:flex;align-items:center;justify-content:center;gap:12px;font-size:10px;font-weight:700;letter-spacing:1.7px}
+.nav{height:82px;display:flex;align-items:center;justify-content:space-between;padding:0 6%;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.brand{display:flex;align-items:center;gap:10px;font:800 23px "Manrope";letter-spacing:-1px}.brand>span:last-child span{color:var(--sky-deep)}
+.brand-mark{width:34px;height:34px;border-radius:10px;background:var(--navy);display:grid;place-items:center;overflow:hidden;position:relative}.brand-mark:before{content:"";position:absolute;width:52px;height:16px;border-top:2px solid var(--sky);transform:rotate(-8deg);top:8px;left:-5px}.brand-mark:after{content:"";position:absolute;width:52px;height:16px;border-top:2px solid #fff;transform:rotate(12deg);top:15px;left:-6px;opacity:.85}
+nav{display:flex;gap:34px;font-size:13px;font-weight:600;color:#536773}nav a:hover{color:var(--sky-deep)}.nav-cta{background:var(--navy);color:#fff;padding:12px 18px;border-radius:999px;font-size:12px;font-weight:700}.nav-cta span{margin-left:8px}.menu{display:none;border:0;background:none;font-size:22px}
+.hero{min-height:690px;padding:80px 6% 70px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:40px;background:linear-gradient(115deg,#fff 0%,#fff 52%,#eaf8fe 100%);overflow:hidden}
+.hero-copy{max-width:700px}.eyebrow{font-size:10px;font-weight:800;letter-spacing:2px;color:#5b7482;margin-bottom:18px}.eyebrow.light{color:#b9e8fb}.dot{display:inline-block;width:7px;height:7px;background:var(--sky-deep);border-radius:50%;margin-right:8px}
+h1,h2,h3{font-family:"Manrope";margin:0;letter-spacing:-2.5px}h1{font-size:clamp(48px,6vw,82px);line-height:.98}.hero h1 em{font-style:normal;color:#55b8e7}.hero-copy>p{max-width:570px;font-size:17px;line-height:1.75;color:#5e707c;margin:28px 0}.hero-actions{display:flex;gap:12px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;gap:20px;padding:16px 22px;border-radius:999px;font-size:13px;font-weight:800}.btn.primary{background:var(--navy);color:#fff}.btn.ghost{border:1px solid var(--line);background:#fff}.hero-note{margin-top:25px;color:#78909c;font-size:11px}.hero-note span{color:#40aeda;font-weight:900;margin-right:4px}
+.hero-art{height:480px;position:relative;display:grid;place-items:center}.orb{position:absolute;border-radius:50%;filter:blur(1px)}.orb-one{width:410px;height:410px;background:#c9efff;right:4%;top:4%}.orb-two{width:180px;height:180px;background:#fff;left:7%;bottom:4%;box-shadow:0 20px 60px #a9ddec55}
+.ecg-card{position:relative;width:min(620px,92%);background:#09273b;border-radius:30px;padding:24px;box-shadow:0 30px 70px #123e552e;transform:rotate(-4deg);z-index:2}.ecg-label{color:#8dd8f6;font:700 10px "Manrope";letter-spacing:2px;margin-bottom:18px}.ecg-card svg{width:100%;height:170px}.ecg-card path{fill:none;stroke:#8fd3f4;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.ecg-bottom{display:flex;justify-content:space-between;color:#fff;font-size:10px;letter-spacing:2px}.ecg-bottom strong{color:#8fd3f4}.floating-tag{position:absolute;z-index:3;background:#fff;border:1px solid #d7eaf2;padding:12px 17px;border-radius:999px;font:800 10px "Manrope";letter-spacing:1px;box-shadow:0 12px 30px #21485b18}.tag-top{top:12%;right:0}.tag-bottom{bottom:12%;left:2%}
+.ticker{height:58px;background:var(--sky);display:flex;align-items:center;justify-content:space-around;overflow:hidden;color:var(--navy);font:800 10px "Manrope";letter-spacing:2px;white-space:nowrap}.ticker i{font-style:normal}
+.section{padding:110px 6%}.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:42px}.section-head h2{font-size:clamp(38px,4vw,56px);line-height:1.05}.section-head>p{max-width:330px;color:var(--muted);line-height:1.6;font-size:14px}.category-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}.category-card{min-height:270px;border-radius:var(--radius);padding:28px;display:flex;flex-direction:column;justify-content:space-between;transition:.25s}.category-card:hover{transform:translateY(-5px)}.category-card.blue{background:var(--sky)}.category-card.dark{background:var(--navy);color:#fff}.category-card.pale{background:#e8f5fa}.category-number{font:700 11px "Manrope";opacity:.65}.category-card small{font:800 9px "Manrope";letter-spacing:2px;opacity:.65}.category-card h3{font-size:28px;letter-spacing:-1px;margin:9px 0 17px}.category-card span:last-child{font-size:11px;font-weight:700}
+.shop-section{padding-top:30px}.compact{align-items:center}.filters{display:flex;gap:7px}.filter{border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 15px;font:700 11px "DM Sans";cursor:pointer}.filter.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.product{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:.2s}.product:hover{transform:translateY(-4px);box-shadow:0 16px 35px #173f5312}.product-img{height:340px;background:linear-gradient(145deg,#edf9fd,#d8f1fa);display:grid;place-items:center;position:relative;overflow:hidden}.product-img:before{content:"";position:absolute;width:150px;height:150px;border:1px solid #a9dced;border-radius:50%;opacity:.55}.product-icon{font-size:50px;position:relative;z-index:1}.product-body{padding:18px}.product-type{font-size:9px;letter-spacing:1.5px;color:#7b8d97;font-weight:800}.product h3{font-size:17px;letter-spacing:-.5px;margin:7px 0 10px}.price{font:800 16px "Manrope";color:var(--navy)}.order-btn{margin-top:14px;border:0;width:100%;padding:11px;border-radius:10px;background:#eef8fc;color:var(--navy);font:800 11px "DM Sans";cursor:pointer}.order-btn:hover{background:var(--sky)}
+.feature-band{background:var(--navy);color:#fff;min-height:650px;position:relative;overflow:hidden;padding:100px 6%;display:flex;align-items:center}.feature-wave{position:absolute;width:850px;height:850px;border:1px solid #7ecff020;border-radius:50%;right:-230px;top:-80px}.feature-wave:before,.feature-wave:after{content:"";position:absolute;border:1px solid #7ecff018;border-radius:50%;inset:80px}.feature-wave:after{inset:160px}.feature-content{position:relative;z-index:2;max-width:660px}.feature-content h2{font-size:clamp(48px,6vw,76px);line-height:1;margin-bottom:25px}.feature-content h2 span{color:var(--sky)}.feature-content>p{max-width:540px;color:#b6cbd5;line-height:1.8;font-size:16px}.feature-points{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:55px}.feature-points div{border-top:1px solid #ffffff24;padding-top:16px}.feature-points strong{display:block;color:var(--sky);font-size:11px;margin-bottom:12px}.feature-points span{font-size:12px;color:#d5e3e9;line-height:1.5}
+.order-strip{display:flex;justify-content:space-between;align-items:center;gap:30px;background:var(--sky);padding-top:65px;padding-bottom:65px}.order-strip h2{font-size:44px;margin-bottom:8px}.order-strip p{margin:0;color:#31556a}.dark-btn{background:var(--navy);color:#fff}
+.contact{padding-top:85px;padding-bottom:85px}.contact-card{background:#fff;border:1px solid var(--line);border-radius:30px;padding:50px;display:flex;justify-content:space-between;gap:50px;align-items:center}.contact-card h2{font-size:48px;line-height:1.03}.contact-card p{color:var(--muted);line-height:1.6;max-width:450px}.contact-actions{width:340px}.contact-link{display:flex;justify-content:space-between;padding:17px 0;border-bottom:1px solid var(--line);font-weight:800;font-size:14px}.contact-link b{color:var(--sky-deep)}.contact-note{display:block;color:#8499a4;font-size:11px;margin-top:18px}
+footer{background:#061d2d;color:#9fb6c2;padding:28px 6%;display:flex;align-items:center;justify-content:space-between;font-size:11px}.footer-brand{display:flex;align-items:center;gap:10px;color:#fff;font:700 14px "Manrope"}.brand-mark.small{width:27px;height:27px;border-radius:8px}
+@media(max-width:900px){nav,.nav-cta{display:none}.menu{display:block}.hero{grid-template-columns:1fr;padding-top:60px}.hero-art{height:390px}.category-grid{grid-template-columns:1fr 1fr}.products{grid-template-columns:repeat(2,1fr)}.section-head{align-items:start;flex-direction:column}.filters{margin-top:-20px}.feature-points{grid-template-columns:1fr}.contact-card{flex-direction:column;align-items:flex-start}.contact-actions{width:100%}}
+@media(max-width:580px){.announcement{font-size:8px}.nav{height:72px;padding:0 5%}.hero{padding:55px 5% 50px}.hero-copy>p{font-size:15px}.hero-art{height:330px}.ecg-card{padding:17px;border-radius:22px}.ecg-card svg{height:120px}.category-grid,.products{grid-template-columns:1fr}.section{padding:75px 5%}.category-card{min-height:220px}.shop-section{padding-top:20px}.product-img{height:220px}.feature-band{padding:75px 5%}.feature-content h2,.contact-card h2{font-size:43px}.order-strip{padding:55px 5%;align-items:flex-start;flex-direction:column}.contact-card{padding:32px}.contact{padding-top:65px}.footer-brand+span{display:none}footer{padding:24px 5%}}
+.product-img img{width:100%;height:100%;object-fit:contain;padding:0;position:relative;z-index:1}
+/* SHOP PAGE */
 .page-hero{
   padding:80px 5% 60px;
   background:linear-gradient(145deg,#edf9fd,#f8fbfd);
-  border-bottom:1px solid var(--line)
+  border-bottom:1px solid var(--line);
 }
 
 .page-hero>div{
-  max-width:900px;
-  margin:auto
+  max-width:1200px;
+  margin:auto;
 }
 
 .page-hero h1{
-  font:800 clamp(44px,6vw,70px) "Manrope";
-  letter-spacing:-3px;
-  margin:0 0 18px
+  font-size:clamp(38px,5vw,64px);
+  line-height:1.05;
+  margin:10px 0 18px;
+  color:var(--navy);
 }
 
-.page-hero p{
-  max-width:650px;
+.page-hero p:not(.eyebrow){
   color:var(--muted);
-  font-size:16px
+  font-size:17px;
+  max-width:600px;
 }
-
-
-/* SHOP */
 
 .shop-section{
-  padding:80px 5%
+  max-width:1200px;
+  margin:auto;
+  padding:60px 5%;
 }
-
-.product-grid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:20px
-}
-
-.product{
-  background:#fff;
-  border:1px solid var(--line);
-  border-radius:22px;
-  overflow:hidden
-}
-
-.product-img{
-  height:340px;
-  background:linear-gradient(145deg,#edf9fd,#d8f1fa);
-  display:grid;
-  place-items:center;
-  position:relative;
-  overflow:hidden
-}
-
-.product-img img{
-  width:100%;
-  height:100%;
-  object-fit:contain;
-  padding:0;
-  position:relative;
-  z-index:1
-}
-
-.product-info{
-  padding:20px
-}
-
-.product-info h3{
-  font-size:16px;
-  margin:0 0 8px
-}
-
-.product-info p{
-  margin:0 0 15px;
-  font-size:13px;
-  color:var(--muted)
-}
-
-.product-price{
-  color:var(--navy);
-  font-weight:800
-}
-
-.product-actions{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  margin-top:18px
-}
-
-.add-cart{
-  border:0;
-  background:var(--navy);
-  color:#fff;
-  padding:11px 16px;
-  border-radius:999px;
-  cursor:pointer;
-  font-size:12px;
-  font-weight:800
-}
-
-
-/* FILTERS */
 
 .filters{
   display:flex;
-  flex-wrap:wrap;
   gap:10px;
-  margin-bottom:35px
+  margin-bottom:30px;
+  flex-wrap:wrap;
 }
 
-.filter-btn{
+.filter{
   border:1px solid var(--line);
   background:#fff;
-  color:var(--muted);
-  padding:10px 17px;
+  color:var(--ink);
+  padding:11px 20px;
   border-radius:999px;
   cursor:pointer;
-  font-size:12px;
-  font-weight:700
+  font:inherit;
 }
 
-.filter-btn.active{
+.filter.active{
   background:var(--navy);
+  color:#fff;
   border-color:var(--navy);
-  color:#fff
+}
+/* FEATURED COLLECTION */
+.featured-section{
+  padding-bottom:90px;
 }
 
-
-/* REQUEST */
-
-.request-box{
-  margin-top:50px;
-  padding:45px;
-  border-radius:28px;
-  background:var(--navy);
-  color:#fff;
-  text-align:center
+.featured-section .section-head{
+  align-items:flex-start;
 }
 
-.request-box h2{
-  color:#fff;
-  margin:0 0 10px
+.featured-section .text-link{
+  color:var(--navy);
+  text-decoration:none;
+  font-weight:700;
+  white-space:nowrap;
 }
 
-.request-box p{
-  color:#bcd0db;
-  max-width:600px;
-  margin:0 auto 25px
+.featured-section .text-link:hover{
+  text-decoration:underline;
 }
 
-
-/* FOOTER */
-
-footer{
-  background:var(--navy);
-  color:#fff;
-  padding:55px 6% 25px
-}
-
-.footer-grid{
-  max-width:1180px;
-  margin:auto;
-  display:grid;
-  grid-template-columns:1.5fr 1fr 1fr;
-  gap:50px
-}
-
-.footer-brand{
-  font:800 24px "Manrope";
-  margin-bottom:12px
-}
-
-.footer-brand span{
-  color:var(--sky)
-}
-
-.footer-text{
-  max-width:350px;
-  color:#a9c0cd;
-  font-size:13px
-}
-
-.footer-title{
-  font-size:11px;
-  font-weight:800;
-  letter-spacing:1.5px;
-  color:var(--sky);
-  margin-bottom:16px
-}
-
-.footer-links{
-  display:grid;
-  gap:10px
-}
-
-.footer-links a{
-  color:#d4e1e7;
-  font-size:13px
-}
-
-.footer-bottom{
-  max-width:1180px;
-  margin:40px auto 0;
-  padding-top:22px;
-  border-top:1px solid rgba(255,255,255,.12);
-  color:#8fa7b4;
-  font-size:11px;
-  display:flex;
-  justify-content:space-between
-}
-
-
-/* MOBILE */
-
-@media(max-width:900px){
-
-  nav,.nav-cta{
-    display:none
+@media(max-width:700px){
+  .featured-section .section-head{
+    align-items:flex-start;
   }
 
-  .menu{
-    display:block
-  }
-
-  .hero{
-    grid-template-columns:1fr;
-    padding:65px 5%;
-  }
-
-  .hero-visual{
-    min-height:330px
-  }
-
-  .categories{
-    grid-template-columns:1fr
-  }
-
-  .featured-grid{
-    grid-template-columns:repeat(2,1fr)
-  }
-
-  .feature-band{
-    grid-template-columns:1fr;
-    margin:0 5% 70px;
-    padding:45px
-  }
-
-  .order-strip{
-    margin:0 5% 70px
-  }
-
-  .product-grid{
-    grid-template-columns:repeat(2,1fr)
-  }
-
-  .footer-grid{
-    grid-template-columns:1fr 1fr
-  }
-}
-
-@media(max-width:580px){
-
-  .announcement{
-    font-size:8px
-  }
-
-  .nav{
-    height:72px;
-    padding:0 5%
-  }
-
-  .hero{
-    padding:55px 5% 60px
-  }
-
-  .hero h1{
-    font-size:43px;
-    letter-spacing:-2px
-  }
-
-  .hero-actions{
-    flex-direction:column;
-    align-items:stretch
-  }
-
-  .hero-visual{
-    min-height:280px
-  }
-
-  .section{
-    padding:65px 5%
-  }
-
-  .section-head{
-    display:block
-  }
-
-  .featured-grid{
-    grid-template-columns:1fr
-  }
-
-  .feature-band{
-    padding:35px 25px
-  }
-
-  .order-strip{
-    display:block;
-    padding:30px 25px
-  }
-
-  .contact-inner{
-    grid-template-columns:1fr
-  }
-
-  .contact-card{
-    padding:65px 5%
-  }
-
-  .page-hero{
-    padding:60px 5% 45px
-  }
-
-  .page-hero h1{
-    font-size:43px;
-    letter-spacing:-2px
-  }
-
-  .shop-section{
-    padding:60px 5%
-  }
-
-  .product-grid{
-    grid-template-columns:1fr
-  }
-
-  .product-img{
-    height:220px
-  }
-
-  .request-box{
-    padding:35px 22px
-  }
-
-  .footer-grid{
-    grid-template-columns:1fr
-  }
-
-  .footer-bottom{
-    display:block
+  .featured-section .text-link{
+    margin-top:10px;
   }
 }
