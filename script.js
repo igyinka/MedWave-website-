@@ -12,6 +12,7 @@ const products = [
 ];
 
 const grid = document.getElementById("productGrid");
+const featuredGrid = document.getElementById("featuredGrid");
 const money = n => "₦" + n.toLocaleString("en-NG");
 
 function order(product){
@@ -21,20 +22,63 @@ function order(product){
 }
 
 function render(filter="all"){
-  grid.innerHTML = products
-    .filter(p => filter === "all" || p.cat === filter)
-    .map(p => `
-      <article class="product">
-        <div class="product-img">${p.image ? `<img src="${p.image}" alt="${p.name}">` : `<div class="product-icon">${p.icon}</div>`}</div>
-        <div class="product-body">
-          <div class="product-type">${p.type}</div>
-          <h3>${p.name}</h3>
-          <div class="price">${money(p.price)}</div>
-          <button class="order-btn" data-name="${p.name}">Order on WhatsApp →</button>
-        </div>
-      </article>`).join("");
+  const filtered = products.filter(
+    p => filter === "all" || p.cat === filter
+  );
+
+  const productHTML = filtered.map(p => `
+    <article class="product">
+      <div class="product-img">
+        ${p.image
+          ? `<img src="${p.image}" alt="${p.name}">`
+          : `<div class="product-icon">${p.icon}</div>`
+        }
+      </div>
+
+      <div class="product-body">
+        <div class="product-type">${p.type}</div>
+        <h3>${p.name}</h3>
+        <div class="price">${money(p.price)}</div>
+        <button class="order-btn" data-name="${p.name}">
+          Order on WhatsApp →
+        </button>
+      </div>
+    </article>
+  `).join("");
+
+  if (grid) {
+    grid.innerHTML = productHTML;
+  }
+
+  if (featuredGrid) {
+    featuredGrid.innerHTML = products
+      .slice(0, 4)
+      .map(p => `
+        <article class="product">
+          <div class="product-img">
+            ${p.image
+              ? `<img src="${p.image}" alt="${p.name}">`
+              : `<div class="product-icon">${p.icon}</div>`
+            }
+          </div>
+
+          <div class="product-body">
+            <div class="product-type">${p.type}</div>
+            <h3>${p.name}</h3>
+            <div class="price">${money(p.price)}</div>
+            <button class="order-btn" data-name="${p.name}">
+              Order on WhatsApp →
+            </button>
+          </div>
+        </article>
+      `)
+      .join("");
+  }
+
   document.querySelectorAll(".order-btn").forEach(btn => {
-    btn.addEventListener("click", () => order(products.find(p => p.name === btn.dataset.name)));
+    btn.addEventListener("click", () => {
+      order(products.find(p => p.name === btn.dataset.name));
+    });
   });
 }
 
