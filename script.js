@@ -1,16 +1,17 @@
 const products = [
-  {name:"Littmann Classic II Stethoscope", price:13999, type:"EQUIPMENT", cat:"equipment", icon:"🩺", image:"assets/littmann-classic-ii.jpeg"},
-  {name:"Littmann Classic III Stethoscope", price:26499, type:"EQUIPMENT", cat:"equipment", icon:"🩺", image:"assets/littmann-classic-iii.jpeg"},
-  {name:"Metal Pen Torch", price:3499, type:"EQUIPMENT", cat:"equipment", icon:"🔦"},
-  {name:"Plastic Pen Torch", price:2999, type:"EQUIPMENT", cat:"equipment", icon:"🔦"},
-  {name:"Plastic Patellar Hammer", price:2999, type:"EQUIPMENT", cat:"equipment", icon:"⚒️"},
-  {name:"Metal Reflex Hammer", price:4499, type:"EQUIPMENT", cat:"equipment", icon:"⚒️"},
-  {name:"Digital Thermometer", price:1999, type:"EQUIPMENT", cat:"equipment", icon:"🌡️"},
-  {name:"MedWave Classic Scrubs", price:11999, type:"CLINICAL WEAR", cat:"wear", icon:"🩺", image:"assets/medwave-classic-scrubs.jpeg"},
-  {name:"MedWave Elite Scrubs", price:16999, type:"CLINICAL WEAR", cat:"wear", icon:"✦"},
-  {name:"MedWave Ward Coat", price:9999, type:"CLINICAL WEAR", cat:"wear", icon:"🥼"}
+  {name:"Littmann Classic II Stethoscope", price:13999, type:"EQUIPMENT", cat:"equipment", image:"assets/littmann-classic-ii.jpeg"},
+  {name:"Littmann Classic III Stethoscope", price:26499, type:"EQUIPMENT", cat:"equipment", image:"assets/littmann-classic-iii.jpeg"},
+  {name:"Metal Pen Torch", price:3499, type:"EQUIPMENT", cat:"equipment", image:"assets/metal-pen-torch.jpeg"},
+  {name:"Plastic Pen Torch", price:2999, type:"EQUIPMENT", cat:"equipment", image:"assets/plastic-pen-torch.jpeg"},
+  {name:"Plastic Patellar Hammer", price:2999, type:"EQUIPMENT", cat:"equipment", image:"assets/plastic-patellar-hammer.jpeg"},
+  {name:"Metal Reflex Hammer", price:4499, type:"EQUIPMENT", cat:"equipment", image:"assets/metal-reflex-hammer.jpeg"},
+  {name:"Digital Thermometer", price:1999, type:"EQUIPMENT", cat:"equipment", image:"assets/digital-thermometer.jpeg"},
+  {name:"Sanitizer", price:999, type:"CLINICAL ESSENTIALS", cat:"essentials", image:"assets/sanitizer.jpeg"},
+  {name:"MedWave Classic Scrubs", price:11999, type:"CLINICAL WEAR", cat:"wear", image:"assets/medwave-classic-scrubs.jpeg"},
+  {name:"MedWave Elite Scrubs", price:16999, type:"CLINICAL WEAR", cat:"wear", image:"assets/medwave-elite-scrubs.jpeg"},
+  {name:"MedWave Ward Coat", price:9999, type:"CLINICAL WEAR", cat:"wear", image:"assets/medwave-ward-coat.jpeg"},
+  {name:"Clinical Textbooks", price:0, type:"STUDY ESSENTIALS", cat:"essentials", image:"assets/clinical-textbooks.jpeg"}
 ];
-
 
 const grid = document.getElementById("productGrid");
 const featuredGrid = document.getElementById("featuredGrid");
