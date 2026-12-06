@@ -10,13 +10,17 @@ const products = [
   {name:"MedWave Classic Scrubs", price:11999, type:"CLINICAL WEAR", cat:"wear", image:"assets/medwave-classic-scrubs.jpeg"},
   {name:"MedWave Elite Scrubs", price:16999, type:"CLINICAL WEAR", cat:"wear", image:"assets/medwave-elite-scrubs.jpeg"},
   {name:"MedWave Ward Coat", price:9999, type:"CLINICAL WEAR", cat:"wear", image:"assets/medwave-ward-coat.jpeg"},
-  {name:"Clinical Textbooks", price:0, type:"STUDY ESSENTIALS", cat:"essentials", image:"assets/clinical-textbooks.jpeg"}
+  {name:"Clinical Textbooks", price:null, type:"STUDY ESSENTIALS", cat:"essentials", image:"assets/clinical-textbooks.jpeg"}
 ];
 
 const grid = document.getElementById("productGrid");
 const featuredGrid = document.getElementById("featuredGrid");
 
 const money = n => "₦" + n.toLocaleString("en-NG");
+
+function displayPrice(product) {
+  return product.price === null ? "DM for price" : money(product.price);
+}
 
 
 // ==============================
@@ -35,10 +39,9 @@ function getCartCount() {
 
 function getCartTotal() {
   return cart.reduce((total, item) => {
-    return total + (item.price * item.quantity);
+    return total + ((item.price || 0) * item.quantity);
   }, 0);
 }
-
 
 function addToCart(productName) {
 
@@ -63,7 +66,6 @@ function addToCart(productName) {
   renderCart();
 
   openCart();
-
 }
 
 
@@ -78,7 +80,6 @@ function increaseQuantity(productName) {
   saveCart();
   updateCartButton();
   renderCart();
-
 }
 
 
@@ -97,7 +98,6 @@ function decreaseQuantity(productName) {
   saveCart();
   updateCartButton();
   renderCart();
-
 }
 
 
@@ -108,7 +108,6 @@ function removeFromCart(productName) {
   saveCart();
   updateCartButton();
   renderCart();
-
 }
 
 
@@ -119,7 +118,6 @@ function removeFromCart(productName) {
 function createCartUI() {
 
   if (document.getElementById("medwaveCartButton")) return;
-
 
   const style = document.createElement("style");
 
@@ -373,7 +371,6 @@ function createCartUI() {
 
   document.head.appendChild(style);
 
-
   const button = document.createElement("button");
 
   button.id = "medwaveCartButton";
@@ -384,7 +381,6 @@ function createCartUI() {
   `;
 
   document.body.appendChild(button);
-
 
   const overlay = document.createElement("div");
 
@@ -424,7 +420,6 @@ function createCartUI() {
 
   document.body.appendChild(overlay);
 
-
   button.addEventListener("click", openCart);
 
   document.getElementById("mwCartClose").addEventListener("click", closeCart);
@@ -451,7 +446,6 @@ function openCart() {
   }
 
   renderCart();
-
 }
 
 
@@ -484,7 +478,6 @@ function renderCart() {
 
   if (!container || !total) return;
 
-
   if (cart.length === 0) {
 
     container.innerHTML = `
@@ -501,7 +494,6 @@ function renderCart() {
     return;
   }
 
-
   container.innerHTML = cart.map(item => `
 
     <div class="mw-cart-item">
@@ -514,7 +506,7 @@ function renderCart() {
           </div>
 
           <div class="mw-cart-item-price">
-            ${money(item.price)} each
+            ${item.price === null ? "DM for price" : money(item.price) + " each"}
           </div>
         </div>
 
@@ -527,7 +519,6 @@ function renderCart() {
         </button>
 
       </div>
-
 
       <div class="mw-cart-controls">
 
@@ -554,7 +545,7 @@ function renderCart() {
         </div>
 
         <div class="mw-item-total">
-          ${money(item.price * item.quantity)}
+          ${item.price === null ? "DM for price" : money(item.price * item.quantity)}
         </div>
 
       </div>
@@ -563,9 +554,7 @@ function renderCart() {
 
   `).join("");
 
-
   total.textContent = money(getCartTotal());
-
 
   container.querySelectorAll("[data-increase]").forEach(btn => {
 
@@ -575,7 +564,6 @@ function renderCart() {
 
   });
 
-
   container.querySelectorAll("[data-decrease]").forEach(btn => {
 
     btn.addEventListener("click", () => {
@@ -583,7 +571,6 @@ function renderCart() {
     });
 
   });
-
 
   container.querySelectorAll("[data-remove]").forEach(btn => {
 
@@ -606,36 +593,49 @@ function checkoutWhatsApp() {
     return;
   }
 
-
-  let message = "Hello MedWave, I'd like to place an order:%0A%0A";
-
-  message = "Hello MedWave, I'd like to place an order:\n\n";
-
+  let message = "Hello MedWave, I'd like to place an order:\n\n";
 
   cart.forEach(item => {
 
-    message +=
-      "• " +
-      item.name +
-      " × " +
-      item.quantity +
-      " — " +
-      money(item.price * item.quantity) +
-      "\n";
+    if (item.price === null) {
+
+      message +=
+        "• " +
+        item.name +
+        " × " +
+        item.quantity +
+        " — DM for price\n";
+
+    } else {
+
+      message +=
+        "• " +
+        item.name +
+        " × " +
+        item.quantity +
+        " — " +
+        money(item.price * item.quantity) +
+        "\n";
+
+    }
 
   });
 
+  const hasPricedItems = cart.some(item => item.price !== null);
+
+  if (hasPricedItems) {
+    message +=
+      "\nTotal: " +
+      money(getCartTotal()) +
+      "\n";
+  }
 
   message +=
-    "\nTotal: " +
-    money(getCartTotal()) +
-    "\n\nPlease let me know availability and next steps.";
-
+    "\nPlease let me know availability and next steps.";
 
   const url =
     "https://wa.me/2347076396341?text=" +
     encodeURIComponent(message);
-
 
   window.open(url, "_blank");
 
@@ -656,11 +656,10 @@ function productCard(product) {
         ${
           product.image
             ? `<img src="${product.image}" alt="${product.name}">`
-            : `<div class="product-icon">${product.icon}</div>`
+            : `<div class="product-icon">${product.icon || ""}</div>`
         }
 
       </div>
-
 
       <div class="product-body">
 
@@ -673,7 +672,7 @@ function productCard(product) {
         </h3>
 
         <div class="price">
-          ${money(product.price)}
+          ${displayPrice(product)}
         </div>
 
         <button
@@ -697,7 +696,6 @@ function render(filter = "all") {
     p => filter === "all" || p.cat === filter
   );
 
-
   if (grid) {
 
     grid.innerHTML = filtered
@@ -705,7 +703,6 @@ function render(filter = "all") {
       .join("");
 
   }
-
 
   if (featuredGrid) {
 
@@ -724,7 +721,6 @@ function render(filter = "all") {
       .join("");
 
   }
-
 
   document.querySelectorAll("[data-add-cart]").forEach(btn => {
 
